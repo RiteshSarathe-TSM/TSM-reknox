@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rekonx"
+version = "1.0.0"
+description = "Advanced reconnaissance & subdomain enumeration tool for cybersecurity professionals"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "RekonX Team"},
+]
+keywords = ["security", "recon", "subdomain", "enumeration", "pentesting", "bug-bounty"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = [
+    "aiohttp>=3.9.0",
+    "aiodns>=3.1.0",
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "dnspython>=2.4.0",
+    "beautifulsoup4>=4.12.0",
+    "pyyaml>=6.0",
+    "certifi>=2023.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/rekonx-tool/rekonx"
+Repository = "https://github.com/rekonx-tool/rekonx"
+Issues = "https://github.com/rekonx-tool/rekonx/issues"
+
+[project.scripts]
+rekonx = "rekonx.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rekonx*"]
+
+[tool.setuptools.package-data]
+rekonx = ["wordlists/*.txt"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
